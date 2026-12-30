@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chibi-tiny-engine"
+version = "0.1.0"
+description = "Asynchronous offline speech synthesis with chibi-tts and Tiny Voca for Japanese, English and Mandarin"
+requires-python = ">=3.11"
+dependencies = [
+    "aiohttp>=3.12,<4",
+    "numpy>=2,<3",
+    "safetensors>=0.5,<1",
+    "torch>=2.9,<2.10",
+    "pypinyin==0.55.0",
+    "chibi-yomi @ git+https://github.com/simulacra-inc/chibi-yomi.git@14a55e047fb4457ca527c20e04637280786b8268",
+    "chibi-tts @ git+https://github.com/simulacra-inc/chibi-tts.git@3434ee5d6ce0ce844a524ae7e73387c321b34867",
+    "dizione @ git+https://github.com/n4ze3m/dizione.git@8cd889e4de7be6bd1dd2e6891344a0729fa14dd4",
+    "tiny-voca @ git+https://github.com/n4ze3m/tiny-voca.git@864020ae6cd60fa21782a71517f3f3f59fe346fd",
+]
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+
+[project.scripts]
+chibi-tiny-server = "chibi_tiny_server.cli:main"
+
+[project.urls]
+Repository = "https://github.com/uezo/chibi-tiny-engine"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["chibi_tiny_engine*", "chibi_tiny_server"]
+namespaces = false
+
+[tool.setuptools.package-data]
+chibi_tiny_server = ["ui/*.html", "ui/*.css", "ui/*.js"]
+chibi_tiny_engine = ["yomi/*", "phonemizer/*", "notices/*", "notices/*/*"]
+"chibi_tiny_engine.mandarin" = ["*.tsv"]

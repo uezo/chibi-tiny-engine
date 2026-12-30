@@ -1,0 +1,9 @@
+CedPane — Chinese-English Dictionary Public-domain Additions for Names Etc
+https://github.com/ssb22/CedPane/tree/280e7126c69b83125e3963bca285e7721f26e480
+Source: cedpane.tsv
+SHA-256: 728158db2b26f005091348f4efa684df5df78965473eed9a65c0aba9a84041bc
+Public domain. The upstream repository ships the Unlicense (see LICENSE).
+The dataset metadata specifies PDDL: https://opendatacommons.org/licenses/pddl/1-0/
+Changes: selected unambiguous name candidates, retained Simplified Chinese
+and converted the Mandarin readings to space-separated numbered syllables.
+This notice applies to names.tsv only.

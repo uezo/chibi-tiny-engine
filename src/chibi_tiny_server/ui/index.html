@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f1f6f5">
+<title>$name ｜ 音声合成</title>
+$favicon
+<link rel="stylesheet" href="/style.css">
+<script defer src="/ui.js"></script>
+<script defer src="/dictionary.js"></script>
+</head>
+<body data-mode="$mode" data-laugh="$has_laugh">
+<main>
+<header>
+  $icon
+  <div><h1>$name</h1><p>FP32 <span> / </span> <select id="language" aria-label="合成言語" $single>$choices</select></p></div>
+  <button type="button" id="keyToggle" aria-controls="keyRow" aria-expanded="true">
+    <svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="5"/><path d="M11.5 11.5 20 3m-3 3 3 3m-6 0 2 2"/></svg>
+    <span id="keyStatus">APIキー</span>
+  </button>
+</header>
+<div class="panel">
+  <div id="keyRow">
+    <label for="key">APIキー</label>
+    <input type="password" id="key" placeholder="このタブで使うキーを貼り付け" spellcheck="false" autocomplete="off" autocapitalize="none">
+    <button type="button" class="link" id="forget">消去</button>
+  </div>
+  <div class="between">
+    <label for="text">読み上げる文章</label>
+    <button type="button" id="openDict" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M12 6C8 3 5 4 2 4v14q6-1 10 2 4-3 10-2V4c-3 0-6-1-10 2v14"/></svg>アクセント辞書</button>
+    <span id="count"></span>
+  </div>
+  <textarea id="text" rows="3" lang="ja" placeholder="読み上げる文章を入力してください" spellcheck="false">$example</textarea>
+  <div class="examples">
+    <button type="button" data-example="0">例文</button>
+    <button type="button" data-example="1">笑い声</button>
+    <button type="button" data-example="2">お知らせ</button>
+    <button type="button" class="link" id="clear">クリア</button>
+  </div>
+  <div class="controls">
+    <div><div class="between"><label for="speed">話速</label><output id="rate" for="speed">$speed×</output></div>
+      <input id="speed" type="range" min="0.5" max="2" step="0.01" value="$speed"></div>
+    <div id="strengthControl"><div class="between"><label for="strength">「！」の強さ</label><output id="power" for="strength">$strength</output></div>
+      <input id="strength" type="range" min="0" max="1" step="0.01" value="$strength"></div>
+  </div>
+  <div class="between"><span class="label" id="laughTitle">笑い声の補正</span><button type="button" class="link" id="reset">設定を戻す</button></div>
+  <div class="modes" role="group" aria-labelledby="laughTitle">
+    <label><input name="laugh" type="radio" value="auto" checked><span>自動</span></label>
+    <label><input name="laugh" type="radio" value="tagged"><span>タグのみ</span></label>
+    <label><input name="laugh" type="radio" value="off"><span>オフ</span></label>
+  </div>
+  <p id="hint"></p>
+  <button id="go" type="button">
+    <svg viewBox="0 0 24 24"><path d="M3 10v4m4.5-9v14M12 2v20m4.5-15v10M21 9v6"/></svg>
+    <span>合成して再生</span>
+  </button>
+  <p id="error" role="alert" hidden></p>
+  <section id="player" hidden>
+    <div class="between"><span id="stats" aria-live="polite"></span>
+      <a id="save" download="$name.wav"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>WAV保存</a>
+    </div>
+    <audio controls id="audio" preload="auto" aria-label="合成した音声"></audio>
+  </section>
+</div>
+<footer>$rate kHz ・ モノラル <span>⌘ / Ctrl ＋ Enter で合成</span></footer>
+</main>
+<dialog id="dict" aria-labelledby="dictTitle">
+  <div class="between">
+    <h2 id="dictTitle">アクセント辞書</h2>
+    <button type="button" id="dictClose" aria-label="閉じる">閉じる</button>
+  </div>
+  <p class="note">全クライアントで共有します。保存すると、次の合成から自動で反映されます。</p>
+  <div class="fields">
+    <label>表記<input type="text" id="word" placeholder="例　橋" maxlength="64" autocomplete="off"></label>
+    <label>読み・アクセント<input type="text" id="reading" placeholder="例　ハシ'" maxlength="96" spellcheck="false" autocomplete="off"></label>
+  </div>
+  <div class="between helper"><span>音が下がる直前に <b>'</b> を入れます。</span><button id="mark" type="button">カーソル位置に ' を挿入</button></div>
+  <div class="legend">
+    <span>箸 <b>ハ'シ</b></span><span>橋 <b>ハシ'</b></span><span>端 <b>'ハシ</b>（平板）</span><span>自動 <b>ハシ</b></span>
+  </div>
+  <label for="testLine">試聴する文章</label>
+  <div class="testLine">
+    <input id="testLine" type="text" placeholder="空欄なら「○○を見てください。」" autocomplete="off" maxlength="400">
+    <button type="button" id="tryWord">試聴</button>
+  </div>
+  <audio id="wordAudio" controls hidden aria-label="辞書の試聴"></audio>
+  <div class="actions">
+    <button id="cancelWord" class="link" type="button" hidden>編集をやめる</button>
+    <button id="putWord" type="button">辞書に追加</button>
+  </div>
+  <p role="status" id="dictMsg"></p>
+  <div class="between listTop">
+    <strong id="dictCount">登録単語</strong>
+    <button type="button" id="reloadDict" class="link">再読み込み</button>
+    <button type="button" id="downloadDict" class="link">TSV保存</button>
+    <button type="button" id="importDict" aria-haspopup="dialog">TSV取込</button>
+  </div>
+  <input type="text" id="filterWords" placeholder="表記・読みで検索" aria-label="登録単語を検索" hidden>
+  <div id="wordList"></div>
+</dialog>
+<dialog id="importDialog" aria-labelledby="importTitle">
+  <h2 id="importTitle">TSVから一括登録</h2>
+  <p class="note">「TSV保存」で出力したファイル、または表記と読みをタブで区切ったUTF-8のファイルを選んでください。上限は2 MiBです。</p>
+  <label class="pickFile" for="tsvFile">ファイルを選択<input type="file" id="tsvFile" accept=".tsv,.txt,text/tab-separated-values,text/plain"></label>
+  <span id="fileName">未選択</span>
+  <p id="importStatus" role="status"></p>
+  <div id="importPreview" hidden>
+    <div class="counts">
+      <div>新規追加<strong id="addCount"></strong></div>
+      <div>読みが異なる<strong id="diffCount"></strong></div>
+      <div>登録済み<strong id="sameCount"></strong></div>
+    </div>
+    <div id="importRows"></div>
+    <label id="replaceLabel"><input type="checkbox" id="replaceReadings">読みが異なる単語を上書きする</label>
+    <p class="note" id="importNote"></p>
+  </div>
+  <div class="actions">
+    <button id="cancelImport" type="button" class="link">キャンセル</button>
+    <button id="applyImport" type="button" disabled>一括登録</button>
+  </div>
+</dialog>
+</body></html>

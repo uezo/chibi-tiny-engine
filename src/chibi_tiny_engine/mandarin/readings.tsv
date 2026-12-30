@@ -1,0 +1,101 @@
+# 英字表記（大文字と小文字を区別しない）→ 中国語音声に渡す漢字。区切りはタブ。
+# 1文字の行は未登録語をつづるときにも使用
+A	诶
+B	比
+C	西
+D	迪
+E	伊
+F	艾弗
+G	吉
+H	艾尺
+I	爱
+J	杰
+K	凯
+L	艾勒
+M	艾姆
+N	恩
+O	欧
+P	皮
+Q	丘
+R	阿尔
+S	艾丝
+T	踢
+U	优
+V	维
+W	达不溜
+X	艾克斯
+Y	歪
+Z	贼德
+# 会話・略語・型番
+AI	诶爱
+OK	欧凯
+OKAY	欧凯
+Hi	嗨
+Hello	哈喽
+Bye	拜
+Bye Bye	拜拜
+Yes	耶斯
+No	诺
+Good morning	古德莫宁
+Thank you	三克优
+Coffee	咖啡
+USB	优艾丝比
+USB-C	优艾丝比西
+Wi-Fi	歪发伊
+WiFi	歪发伊
+Bluetooth	布鲁图斯
+Pro	普罗
+Max	麦克斯
+Plus	普拉斯
+K2	凯二
+K2-3481	凯二，三四八一
+# サービス・製品
+Chat	恰特
+GPT	吉皮踢
+ChatGPT	恰特吉皮踢
+Chat GPT	恰特吉皮踢
+OpenAI	欧喷诶爱
+Open AI	欧喷诶爱
+Claude	克劳德
+Gemini	杰米尼
+Siri	西莉
+Alexa	亚历克萨
+Google	谷歌
+Google Meet	谷歌米特
+Meet	米特
+Chrome	克罗姆
+Zoom	祖姆
+Teams	提姆斯
+Slack	斯莱克
+Discord	迪斯科德
+Skype	斯凯普
+YouTube	优兔布
+iPhone	爱丰
+iPad	爱派德
+Mac	麦克
+MacBook	麦克布克
+Apple	艾坡
+Windows	温多斯
+Linux	利纽克斯
+Python	派森
+GitHub	吉特哈布
+Java	加瓦
+Docker	多克
+Tesla	特斯拉
+Starbucks	星巴克
+Disney	迪士尼
+# 人名・地名
+Alice	爱丽丝
+Bob	鲍勃
+John	约翰
+Emma	艾玛
+James	詹姆斯
+Jack	杰克
+Tom	汤姆
+Jerry	杰瑞
+Michael	迈克尔
+Sherlock Holmes	福尔摩斯
+Mozart	莫扎特
+New York	纽约
+London	伦敦
+Paris	巴黎

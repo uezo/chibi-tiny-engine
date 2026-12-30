@@ -1,0 +1,2 @@
+include .gitattributes .gitignore LICENSE README.md README.ja.md assets/hero.png
+include examples/*.py tests/*.py tools/build_release.py
