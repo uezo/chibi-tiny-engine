@@ -14,8 +14,7 @@
 
 両モデルの軽快な合成能力を活かしつつ、3 言語の統合・並列ワーカーによる非同期合成・キュー管理・発音辞書・笑い声補正・REST API サーバーなどを一式まとめ、そのまま TTS サービスや音声対話アプリとして使えるようにしました。既定の話者は [AI Maid K2-3481 日本語版](https://huggingface.co/uezo/maid-k2-3481-chibi-tts) と [英語・中国語版](https://huggingface.co/uezo/maid-k2-3481-tiny-voca) です。お好みの話者モデルにも切り替えられます。
 
-<!-- TODO: GitHub の Issue/PR 欄に AI-Maid-K2-3481-Morning-FP32.mp4 をドラッグ＆ドロップして発行された user-attachments URL をここに貼ると、GitHub 上でインライン再生されます -->
-<!-- https://github.com/user-attachments/assets/YOUR-VIDEO-ID -->
+https://github.com/user-attachments/assets/e07b7263-bba8-4eec-8033-2af6f3aede2e
 
 ## 💎 Features
 

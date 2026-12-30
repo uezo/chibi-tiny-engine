@@ -14,8 +14,7 @@ An unofficial Python TTS engine built on top of [chibi-tts](https://github.com/s
 
 Building on the speed and compactness of both models, ChibiTinyEngine unifies all three languages into a single instance and bundles parallel async synthesis, queue management, pronunciation dictionaries, laughter duration tuning, and a REST API server—ready to run out of the box as a local TTS service or inside a voice app. The default voice is [AI Maid K2-3481 (Japanese)](https://huggingface.co/uezo/maid-k2-3481-chibi-tts) and [AI Maid K2-3481 (English & Mandarin)](https://huggingface.co/uezo/maid-k2-3481-tiny-voca). You can also supply your own voice folder.
 
-<!-- TODO: Drag and drop AI-Maid-K2-3481-Morning-FP32.mp4 into a GitHub Issue/PR comment and paste the generated user-attachments URL here for inline video playback -->
-<!-- https://github.com/user-attachments/assets/YOUR-VIDEO-ID -->
+https://github.com/user-attachments/assets/e07b7263-bba8-4eec-8033-2af6f3aede2e
 
 ## 💎 Features
 
